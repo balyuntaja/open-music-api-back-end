@@ -32,15 +32,19 @@ export const up = (pgm) => {
         },
         duration: {
             type: 'INTEGER',
-            notNull: true,
+            notNull: false,
         },
-        albumId: {
+        album_id: {
             type: 'VARCHAR(50)',
-            notNull: true,
+            notNull: false,
         },
     });
-    pgm.addConstraint('songs', 'fk_songs.albumId_albums.id', {
-        foreignKeys: 'albums(id)',
+    pgm.addConstraint('songs', 'fk_songs.album_id_albums.id', {
+        foreignKeys: {
+            columns: 'album_id',
+            references: 'albums(id)',
+            onDelete: 'SET NULL',
+        },
     });
 };
 
